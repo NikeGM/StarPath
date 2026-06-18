@@ -1,0 +1,7 @@
+.codegraph/
+.cache/
+.godot/
+.promptfoo/
+.semgrep/
+.venv/
+godot-headless.log
