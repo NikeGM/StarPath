@@ -1,0 +1,67 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/main/main.gd" id="1_main_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/player_ship.tscn" id="2_player_ship"]
+[ext_resource type="PackedScene" path="res://scenes/targets/prototype_target.tscn" id="3_target"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main_script")
+
+[node name="PlayerShip" parent="." instance=ExtResource("2_player_ship")]
+position = Vector2(195, 500)
+
+[node name="Asteroid" parent="." instance=ExtResource("3_target")]
+position = Vector2(110, 280)
+target_name = "Asteroid"
+tap_radius = 54.0
+visual_radius = 31.0
+max_health = 30.0
+drop_amount = 5
+
+[node name="Crystal" parent="." instance=ExtResource("3_target")]
+position = Vector2(280, 390)
+target_kind = "crystal"
+target_name = "Crystal"
+tap_radius = 54.0
+visual_radius = 29.0
+max_health = 30.0
+drop_amount = 5
+
+[node name="Monster" parent="." instance=ExtResource("3_target")]
+position = Vector2(195, 660)
+target_kind = "monster"
+target_name = "Monster"
+tap_radius = 56.0
+visual_radius = 30.0
+max_health = 40.0
+drop_amount = 3
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="StatusLabel" type="Label" parent="UI"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 390.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.86, 0.95, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+text = "Tap empty space to move, tap a target to approach."
+vertical_alignment = 1
+
+[node name="ResourceLabel" type="Label" parent="UI"]
+offset_left = 12.0
+offset_top = 42.0
+offset_right = 390.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.86, 1, 0.88, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+text = "Ferrite: 0 | Prismite: 0 | Neurocores: 0"
+vertical_alignment = 1
